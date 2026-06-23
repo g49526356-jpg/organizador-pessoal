@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>financeiro</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <header>
+    <h1>📊 Organizador de Vida</h1>
+</header>
+
+<button id="btnMenu" onclick="toggleMenu()">
+    ☰ Menu
+</button>
+
+<div class="container">
+
+    <aside class="menu" id="menu">
+
+        <button onclick="abrirTela('dashboard', this)">
+            📈 Dashboard
+        </button>
+
+        <button onclick="abrirTela('financeiro', this)">
+            💰 Financeiro
+        </button>
+
+        <button onclick="abrirTela('trabalho', this)">
+            💼 Trabalho
+        </button>
+
+        <button onclick="abrirTela('historico', this)">
+            📋 Histórico
+        </button>
+
+    </aside>
+
+    <main>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="tela">
+
+            <h2>📈 Dashboard</h2>
+
+            <button onclick="toggleAjuda()">
+                ❓ Mostrar/Ocultar Explicações
+            </button>
+
+            <br><br>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>💵 Tenho Hoje</h3>
+                    <p id="saldoDisponivel">R$ 0,00</p>
+
+                    <small class="ajudaCard">
+                        Dinheiro disponível neste momento.
+                    </small>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Investimentos</h3>
+                    <p id="investimentos">R$ 0,00</p>
+
+                    <small class="ajudaCard">
+                        Dinheiro aplicado e guardado.
+                    </small>
+                </div>
+
+                <div class="card">
+                    <h3>📥 Vou Receber</h3>
+                    <p id="receber">R$ 0,00</p>
+
+                    <small class="ajudaCard">
+                        Valores que ainda entrarão.
+                    </small>
+                </div>
+
+                <div class="card">
+                    <h3>📤 Dívidas</h3>
+                    <p id="dividas">R$ 0,00</p>
+
+                    <small class="ajudaCard">
+                        Valores que ainda precisam ser pagos.
+                    </small>
+                </div>
+
+                <div class="card">
+                   <h3>🏦 Patrimônio Total</h3>
+                    <p id="patrimonio">R$ 0,00</p>
+
+                    <small class="ajudaCard">
+                        Tudo que você possui menos tudo que deve.
+                    </small>
+                </div>
+
+                <div class="card">
+                  <h3 id="tituloSobraFinal">
+                      💰 Sobra Final
+                             </h3>
+                    <p id="projetado">R$ 0,00</p>
+                     <p id="mensagemFinanceira">
+                                    -
+                                 </p>
+                    <small class="ajudaCard">
+                        Quanto sobraria após receber tudo e pagar todas as dívidas.
+                    </small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINANCEIRO -->
+
+        <section id="financeiro" class="tela">
+
+            <h2>💰 Patrimônio Inicial</h2>
+
+            <div class="formulario">
+
+                <input
+                    type="text"
+                    id="saldoInicial"
+                    placeholder="Dinheiro disponível hoje">
+
+                <input
+                    type="text"
+                    id="investimentoInicial"
+                    placeholder="Investimentos atuais">
+
+                <input
+                    type="text"
+                    id="dividaInicial"
+                    placeholder="Dívidas atuais">
+
+                <input
+                    type="text"
+                    id="receberInicial"
+                    placeholder="Valores a receber">
+
+                <button onclick="salvarPatrimonio()">
+                    💾 Salvar Patrimônio
+                </button>
+
+                <button onclick="limparMovimentacoes()">
+                    🗑 Limpar Movimentações
+                </button>
+
+                <button onclick="resetarSistema()">
+                    💣 Resetar Sistema
+                </button>
+
+            </div>
+
+            <h2>➕ Movimentação Financeira</h2>
+
+            <div class="formulario">
+
+                <select id="categoria">
+
+                    <option value="entrada">
+                        💵 Entrada
+                    </option>
+
+                    <option value="saida">
+                        📤 Saída
+                    </option>
+
+                    <option value="investimento">
+                        📈 Investimento
+                    </option>
+
+                    <option value="resgate">
+                        💰 Resgate
+                    </option>
+
+                    <option value="divida">
+                        📄 Nova Dívida
+                    </option>
+
+                    <option value="receber">
+                        📥 Valor a Receber
+                    </option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="descricao"
+                    placeholder="Descrição">
+
+                <input
+                    type="text"
+                    id="valor"
+                    placeholder="Valor">
+
+                <button onclick="adicionarMovimentacao()">
+                    ➕ Salvar Movimentação
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- TRABALHO -->
+
+        <section id="trabalho" class="tela">
+
+            <h2>💼 Trabalho</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>💵 Recebido</h3>
+                    <p id="totalRecebido">
+                        R$ 0,00
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>📥 A Receber</h3>
+                    <p id="totalTrabalhoReceber">
+                        R$ 0,00
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Total Serviços</h3>
+                    <p id="totalServicos">
+                        R$ 0,00
+                    </p>
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="formulario">
+
+                <select id="tipoServico">
+
+                    <option value="Montagem">
+                        🔧 Montagem
+                    </option>
+
+                    <option value="Entrega">
+                        📦 Entrega
+                    </option>
+
+                    <option value="Outro">
+                        🛠 Outro
+                    </option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="descricaoServico"
+                    placeholder="Descrição do serviço">
+
+                <input
+                    type="text"
+                    id="valorServico"
+                    placeholder="Valor">
+
+                <select id="statusServico">
+
+                    <option value="recebido">
+                        💵 Recebido
+                    </option>
+
+                    <option value="receber">
+                        📥 A Receber
+                    </option>
+
+                </select>
+
+                <button onclick="adicionarServico()">
+                    💾 Salvar Serviço
+                </button>
+
+            </div>
+
+            <div id="listaServicos">
+
+            </div>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <section id="historico" class="tela">
+
+            <h2>📋 Histórico Financeiro</h2>
+
+            <div id="listaMovimentacoes">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
